@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Engagement of Nasreen & Thowfeek</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brown: {
+                            50: '#fbf9f6',   /* Luxurious Alabaster White / Warm Ivory */
+                            100: '#f3ebe3',  /* Cream / Off-White */
+                            200: '#e6d6c7',  /* Soft Taupe */
+                            300: '#d3baaa',  /* Warm Sand */
+                            400: '#bda08d',  /* Light Cocoa */
+                            500: '#a3816c',  /* Warm Bronze Brown */
+                            600: '#8c6753',  /* Rich Walnut */
+                            700: '#704f3e',  /* Deep Chestnut */
+                            800: '#573c2f',  /* Chocolate Brown */
+                            900: '#3b281f',  /* Dark Espresso */
+                            950: '#221611',  /* Royal Deep Cocoa / Near Black */
+                        },
+                        gold: {
+                            50: '#fffef0',
+                            100: '#fdf9e2',
+                            200: '#f9f0b5',
+                            300: '#f5e480',
+                            400: '#f0d64d',
+                            500: '#e5c01c',
+                            600: '#bca013',
+                            700: '#917c0f',
+                            800: '#67580b',
+                        }
+                    },
+                    fontFamily: {
+                        arabic: ['Amiri', 'serif'],
+                        display: ['Cinzel', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                        decorative: ['Reem Kufi', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cinzel:wght@400;600;700;900&family=Montserrat:wght@300;400;500;600;700&family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="text-brown-900 font-sans islamic-pattern relative overflow-x-hidden min-h-screen">
+
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-center">
+        <button id="audio-toggle" class="bg-gradient-to-r from-brown-800 to-brown-950 text-gold-300 w-12 h-12 rounded-full flex items-center justify-center shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 audio-pulse border border-gold-500/40" aria-label="Mute/Unmute Background Ambient Track">
+            <i id="audio-icon" class="fa-solid fa-volume-high text-lg"></i>
+        </button>
+        <span class="text-[9px] font-bold uppercase tracking-widest mt-1.5 bg-brown-950 text-gold-300 px-2.5 py-0.5 rounded-full border border-gold-500/30">Ambient Sound</span>
+        
+        <audio id="bg-audio" loop>
+            <source src="Enagement.mpeg" type="video/mpeg">
+            <source src="Enagement.mpeg" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+
+    <div class="fixed bottom-6 left-6 z-50 flex flex-col items-center">
+        <button id="petal-toggle" class="bg-brown-50 text-brown-800 w-11 h-11 rounded-full flex items-center justify-center border-2 border-gold-500 shadow-xl hover:bg-gold-500 hover:text-brown-950 transition-all duration-300">
+            <i class="fa-solid fa-wand-magic-sparkles text-md"></i>
+        </button>
+        <span id="atmosphere-label" class="text-[9px] font-bold uppercase tracking-widest mt-1.5 bg-brown-950 text-gold-300 px-2.5 py-0.5 rounded-full border border-gold-500/30">Blessings: On</span>
+    </div>
+
+    <div id="petal-container" class="absolute inset-0 pointer-events-none overflow-hidden z-20"></div>
+
+    <header class="relative min-h-screen flex flex-col items-center justify-center px-4 py-16 text-center overflow-hidden border-b border-gold-600/30">
+        <div class="absolute inset-0 bg-gradient-to-b from-brown-50/90 via-brown-100/75 to-brown-50/95 z-0"></div>
+
+        <div class="absolute left-4 sm:left-12 top-0 z-10 w-16 sm:w-28 flex flex-col items-center select-none pointer-events-none opacity-80 sm:opacity-100">
+            <div class="w-0.5 h-20 sm:h-32 bg-gradient-to-b from-brown-800 to-gold-400"></div>
+            <svg class="w-12 h-20 sm:w-20 sm:h-32 lantern-glow text-brown-800" viewBox="0 0 100 150" fill="currentColor">
+                <path d="M50,10 C40,10 35,20 35,30 L35,40 L65,40 L65,30 C65,20 60,10 50,10 Z" opacity="0.85"/>
+                <rect x="30" y="40" width="40" height="60" rx="5" fill="url(#goldGradient)" />
+                <path d="M20,100 L80,100 L70,120 L30,120 Z" opacity="0.95" fill="#573c2f" />
+                <circle cx="50" cy="70" r="14" fill="#fff" opacity="0.65" filter="blur(4px)" />
+                <defs>
+                    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#bf953f" />
+                        <stop offset="50%" stop-color="#fcf6ba" />
+                        <stop offset="100%" stop-color="#aa771c" />
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+
+        <div class="absolute right-4 sm:right-12 top-0 z-10 w-16 sm:w-28 flex flex-col items-center select-none pointer-events-none opacity-80 sm:opacity-100">
+            <div class="w-0.5 h-28 sm:h-44 bg-gradient-to-b from-brown-800 to-gold-400"></div>
+            <svg class="w-10 h-16 sm:w-16 sm:h-26 lantern-glow-delayed text-brown-800" viewBox="0 0 100 150" fill="currentColor">
+                <path d="M50,10 C40,10 35,20 35,30 L35,40 L65,40 L65,30 C65,20 60,10 50,10 Z" opacity="0.85"/>
+                <rect x="30" y="40" width="40" height="60" rx="5" fill="url(#goldGradient)" />
+                <path d="M20,100 L80,100 L70,120 L30,120 Z" opacity="0.95" fill="#573c2f" />
+                <circle cx="50" cy="70" r="12" fill="#fff" opacity="0.6" filter="blur(3px)" />
+            </svg>
+        </div>
+
+        <div class="relative z-10 mb-6 flex flex-col items-center">
+            <div class="bg-brown-950 border-2 border-gold-500/50 rounded-2xl py-4 px-6 sm:px-8 max-w-xl mx-auto shadow-2xl backdrop-blur-xs mb-6 star-twinkle">
+                <p class="font-arabic text-2xl sm:text-3xl text-gold-300 tracking-wider mb-2 drop-shadow">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+                <div class="h-[1.5px] w-28 bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto my-3"></div>
+                <p class="font-serif italic text-xs sm:text-sm text-brown-100/95 leading-relaxed font-semibold">“And We created you in pairs.”</p>
+                <p class="text-[9px] text-gold-400 font-bold mt-1.5 tracking-[0.2em] uppercase">(Quran 78:8)</p>
+            </div>
+
+            <div class="w-16 h-16 rounded-full border border-gold-500/40 flex items-center justify-center mb-2 bg-brown-100/50 backdrop-blur-xs shadow-md">
+                <i class="fa-solid fa-moon text-2xl text-gold-600 filter drop-shadow"></i>
+            </div>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4 my-2">
+            <div class="absolute inset-0 flex items-center justify-center opacity-10 select-none pointer-events-none">
+                <div class="w-72 h-72 rounded-full border-4 border-gold-400 animate-spin-slow animate-pulse"></div>
+            </div>
+
+            <div class="relative py-4">
+                <span class="block text-xs uppercase tracking-[0.45em] text-brown-700 mb-2 font-bold">The Blessed Engagement Ceremony of</span>
+                
+                <div class="my-4 font-arabic text-brown-950 text-4xl sm:text-5xl opacity-95 drop-shadow">
+                    نَسْرِينْ <span class="text-gold-600 font-display font-light mx-2">&</span> تَوْفِيقْ
+                </div>
+
+                <h1 class="font-display font-black text-5xl sm:text-7xl lg:text-8xl tracking-wide leading-none my-2">
+                    <span class="gold-foil-text block">Nasreen</span>
+                    <span class="font-arabic text-2xl sm:text-4xl text-brown-600 block my-1">و</span>
+                    <span class="gold-foil-text block">Thowfeek</span>
+                </h1>
+
+                <div class="h-[1.5px] w-36 bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto my-5"></div>
+            </div>
+        </div>
+
+        <div class="relative z-10 max-w-2xl mx-auto mt-2">
+            <div class="bg-brown-950/95 border border-gold-500/40 rounded-xl py-3 px-6 sm:px-8 shadow-xl inline-block">
+                <p class="font-display text-lg sm:text-2xl text-gold-200 tracking-wider font-semibold">
+                    <i class="fa-regular fa-calendar-check text-gold-400 mr-2"></i> June 3, 2026
+                </p>
+                <div class="h-[1px] w-full bg-gold-600/20 my-1.5"></div>
+                <p class="text-xs sm:text-sm text-gold-300 font-semibold uppercase tracking-widest flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-mosque text-gold-400"></i> PMM Auditorium, Colachel
+                </p>
+            </div>
+        </div>
+
+        <div class="relative z-10 w-full max-w-xl mx-auto mt-10 px-4">
+            <p class="text-[10px] uppercase tracking-[0.3em] text-brown-700 mb-3 font-bold">Countdown to the Blessed Day</p>
+            <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto">
+                <div class="bg-brown-950 border border-gold-500/30 rounded-xl p-3 sm:p-4 shadow-xl">
+                    <span id="days" class="block font-display text-2xl sm:text-4xl font-bold text-gold-300">00</span>
+                    <span class="text-[9px] sm:text-xs uppercase tracking-wider text-brown-200">Days</span>
+                </div>
+                <div class="bg-brown-950 border border-gold-500/30 rounded-xl p-3 sm:p-4 shadow-xl">
+                    <span id="hours" class="block font-display text-2xl sm:text-4xl font-bold text-gold-300">00</span>
+                    <span class="text-[9px] sm:text-xs uppercase tracking-wider text-brown-200">Hours</span>
+                </div>
+                <div class="bg-brown-950 border border-gold-500/30 rounded-xl p-3 sm:p-4 shadow-xl">
+                    <span id="minutes" class="block font-display text-2xl sm:text-4xl font-bold text-gold-300">00</span>
+                    <span class="text-[9px] sm:text-xs uppercase tracking-wider text-brown-200">Mins</span>
+                </div>
+                <div class="bg-brown-950 border border-gold-500/30 rounded-xl p-3 sm:p-4 shadow-xl">
+                    <span id="seconds" class="block font-display text-2xl sm:text-4xl font-bold text-gold-300">00</span>
+                    <span class="text-[9px] sm:text-xs uppercase tracking-wider text-brown-200">Secs</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center cursor-pointer opacity-80 hover:opacity-100 transition-opacity">
+            <a href="#event-details" class="flex flex-col items-center">
+                <span class="text-[10px] uppercase tracking-widest text-brown-700 mb-2 font-bold">Discover More</span>
+                <i class="fa-solid fa-chevron-down text-gold-600 text-xl animate-bounce"></i>
+            </a>
+        </div>
+    </header>
+
+    <section id="event-details" class="py-24 px-4 max-w-6xl mx-auto relative">
+        <div class="text-center mb-16">
+            <span class="text-[11px] uppercase tracking-[0.4em] text-gold-700 font-bold block mb-2">Blessed Event</span>
+            <h2 class="font-display text-3xl sm:text-5xl text-brown-950 font-bold inline-block relative pb-4">
+                📅 Event Details
+                <span class="absolute bottom-0 left-12 right-12 h-[2px] bg-gradient-to-r from-transparent via-gold-500 to-transparent"></span>
+            </h2>
+            <div class="flex items-center justify-center gap-2 mt-4 text-gold-600">
+                <div class="h-[1.5px] w-14 bg-brown-300"></div>
+                <i class="fa-solid fa-star-and-crescent text-sm"></i>
+                <div class="h-[1.5px] w-14 bg-brown-300"></div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl mx-auto">
+            <div class="bg-brown-100 border border-gold-500/40 rounded-3xl p-8 sm:p-10 shadow-xl relative overflow-hidden group hover:shadow-2xl transition-all duration-300">
+                <div class="absolute top-4 right-4 text-gold-600/10 group-hover:text-gold-600/25 transition-colors">
+                    <i class="fa-regular fa-calendar-check text-7xl"></i>
+                </div>
+                
+                <div>
+                    <h3 class="font-display text-2xl text-brown-950 font-bold mb-6 flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-full bg-brown-950 flex items-center justify-center text-xs text-gold-300 font-bold">01</span>
+                        The Day
+                    </h3>
+                    <ul class="space-y-6 text-brown-800 text-sm sm:text-base">
+                        <li class="flex items-start gap-3.5">
+                            <i class="fa-solid fa-calendar-day text-gold-600 text-lg mt-1"></i>
+                            <div>
+                                <strong class="block text-brown-900 font-bold uppercase tracking-wider text-xs">Date:</strong>
+                                <span class="font-medium text-base">Wednesday, June 3, 2026</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3.5">
+                            <i class="fa-solid fa-clock text-gold-600 text-lg mt-1"></i>
+                            <div>
+                                <strong class="block text-brown-900 font-bold uppercase tracking-wider text-xs">Timing:</strong>
+                                <span class="font-medium text-base">10:30 AM – 1:30 PM (IST)</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3.5">
+                            <i class="fa-solid fa-hourglass-start text-gold-600 text-lg mt-1"></i>
+                            <div>
+                                <strong class="block text-brown-900 font-bold uppercase tracking-wider text-xs">In Shaa Allah:</strong>
+                                <span>Celebrations planned in God's Grace</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-brown-200 text-center">
+                    <span class="inline-block bg-brown-950 text-gold-300 rounded-full px-6 py-2.5 text-xs font-bold shadow-md hover:bg-brown-900 active:scale-95 transition-all cursor-pointer">
+                        Add to Google Calendar
+                    </span>
+                    <a id="gcal-link" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Engagement+of+Nasreen+%26+Thowfeek&dates=20260603T050000Z/20260603T080000Z&details=Congratulations+to+the+beautiful+couple.+Join+us+for+the+Engagement+ceremony+at+PMM+Auditorium%2C+Colachel.&location=PMM+Auditorium%2C+Colachel" class="absolute inset-0 z-10 opacity-0 cursor-pointer"></a>
+                </div>
+            </div>
+
+            <div class="bg-brown-100 border border-gold-500/40 rounded-3xl p-8 sm:p-10 shadow-xl relative overflow-hidden group hover:shadow-2xl transition-all duration-300">
+                <div class="absolute top-4 right-4 text-gold-600/10 group-hover:text-gold-600/25 transition-colors">
+                    <i class="fa-solid fa-mosque text-7xl"></i>
+                </div>
+
+                <div>
+                    <h3 class="font-display text-2xl text-brown-950 font-bold mb-6 flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-full bg-brown-950 flex items-center justify-center text-xs text-gold-300 font-bold">02</span>
+                        The Venue
+                    </h3>
+                    <ul class="space-y-6 text-brown-800 text-sm sm:text-base">
+                        <li class="flex items-start gap-3.5">
+                            <i class="fa-solid fa-map-pin text-gold-600 text-lg mt-1"></i>
+                            <div>
+                                <strong class="block text-brown-900 font-bold uppercase tracking-wider text-xs">Hall Name:</strong>
+                                <span class="font-bold text-base text-brown-950">PMM Auditorium</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3.5">
+                            <i class="fa-solid fa-location-dot text-gold-600 text-lg mt-1"></i>
+                            <div>
+                                <strong class="block text-brown-900 font-bold uppercase tracking-wider text-xs">Location:</strong>
+                                <span class="font-medium text-base">Colachel, Kanyakumari District, Tamil Nadu, India</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-brown-200 text-center">
+                    <a href="#location-map" class="inline-block bg-gradient-to-r from-gold-600 to-gold-400 text-brown-950 rounded-full px-6 py-2.5 text-xs font-black shadow-md hover:from-gold-500 hover:to-gold-300 transition-all duration-300">
+                        <i class="fa-solid fa-map-location-dot mr-1"></i> View Live Location Map
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-brown-100 border-t border-b border-gold-600/20 relative">
+        <div class="absolute inset-0 pointer-events-none z-0">
+            <i class="fa-solid fa-star text-gold-600/10 text-xl absolute top-12 left-1/4 star-twinkle"></i>
+            <i class="fa-solid fa-star text-gold-600/5 text-lg absolute bottom-12 right-1/4 star-twinkle"></i>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <span class="text-[11px] uppercase tracking-[0.45em] text-gold-700 font-bold block mb-2">Divine Mercy</span>
+            <h2 class="font-display text-2xl sm:text-4xl text-brown-950 font-bold mb-12">🕌 Islamic Quotes & Blessings</h2>
+
+            <div class="relative max-w-3xl mx-auto">
+                <i class="fa-solid fa-quote-left absolute -top-12 -left-8 text-8xl text-gold-600/10 pointer-events-none"></i>
+                <i class="fa-solid fa-quote-right absolute -bottom-12 -right-8 text-8xl text-gold-600/10 pointer-events-none"></i>
+
+                <div class="space-y-10">
+                    <div class="bg-brown-50 border-2 border-gold-500/20 rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden group hover:border-gold-500/40 transition-all duration-300">
+                        <p class="font-arabic text-2xl sm:text-3xl text-gold-700 mb-6 leading-relaxed">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+                        <p class="font-serif italic text-base sm:text-lg text-brown-800 leading-relaxed mb-4">
+                            "And among His signs is this, that He created for you mates from among yourselves, that you may dwell in tranquility with them, and He has put love and mercy between your hearts."
+                        </p>
+                        <div class="h-[1px] w-16 bg-gold-600 mx-auto my-3"></div>
+                        <p class="text-xs uppercase tracking-[0.25em] text-gold-700 font-bold">— Surah Ar-Rum [30:21]</p>
+                    </div>
+
+                    <div class="bg-brown-50 border-2 border-gold-500/20 rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden group hover:border-gold-500/40 transition-all duration-300">
+                        <p class="font-serif italic text-lg text-brown-800 leading-relaxed mb-6">
+                            "May Allah bless this union with His limitless barakah, guide you both in alignment with faith, and make your love a beautiful path towards Jannah."
+                        </p>
+                        <div class="h-[1px] w-16 bg-gold-600 mx-auto my-3"></div>
+                        <p class="text-xs uppercase tracking-[0.25em] text-gold-700 font-bold">— Traditional Prayer of Blessings</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="location-map" class="py-24 px-4 max-w-6xl mx-auto relative">
+        <div class="text-center mb-16">
+            <span class="text-[11px] uppercase tracking-[0.45em] text-gold-700 font-bold block mb-2">Location Guide</span>
+            <h2 class="font-display text-3xl sm:text-5xl text-brown-950 font-bold mb-3">📍 Venue Map & Directions</h2>
+            <p class="text-xs sm:text-sm text-brown-800/80 max-w-md mx-auto">We look forward to welcoming you to the magnificent celebration. Follow the maps or navigation links directly.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+            <div class="lg:col-span-5 bg-brown-100 border border-gold-500/40 rounded-3xl p-8 sm:p-10 shadow-xl flex flex-col justify-between">
+                <div>
+                    <h3 class="font-display text-2xl text-brown-950 font-bold mb-6 flex items-center gap-2.5">
+                        <i class="fa-solid fa-map-location-dot text-gold-600"></i>
+                        Venue Highlights
+                    </h3>
+                    
+                    <div class="space-y-6 text-sm sm:text-base text-brown-800">
+                        <div>
+                            <strong class="text-brown-950 block mb-1 text-xs uppercase tracking-wider font-bold">Hall:</strong>
+                            <p class="text-lg font-bold text-brown-950">PMM Auditorium</p>
+                            <p class="text-brown-600 text-xs">Premium marriage celebration hall with modern facilities</p>
+                        </div>
+                        
+                        <div class="h-[1px] w-full bg-brown-200"></div>
+
+                        <div>
+                            <strong class="text-brown-950 block mb-1 text-xs uppercase tracking-wider font-bold">Location Address:</strong>
+                            <p class="leading-relaxed font-medium">
+                                Colachel-Kanyakumari Highway, Colachel,<br>
+                                Tamil Nadu, India - Pin 629251
+                            </p>
+                        </div>
+
+                        <div class="h-[1px] w-full bg-brown-200"></div>
+
+                        <div>
+                            <strong class="text-brown-950 block mb-1 text-xs uppercase tracking-wider font-bold">Transit Accessibility:</strong>
+                            <p class="text-xs leading-relaxed">Easily accessible by public transit, buses and cars, providing ample private parking spaces on-premise.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10">
+                    <a target="_blank" href="https://maps.google.com/?q=PMM+Auditorium,+Colachel" class="w-full bg-brown-950 text-gold-300 font-bold py-4 px-6 rounded-xl shadow-lg hover:bg-brown-900 transition-all duration-300 flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-diamond-turn-right text-xl"></i>
+                        Get Navigation Directions
+                    </a>
+                    <p class="text-[10px] text-center text-brown-600 mt-3 font-semibold uppercase tracking-wider">Launches instantly in Google Maps or Apple Maps</p>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-brown-100 border border-gold-500/40 rounded-3xl overflow-hidden shadow-xl min-h-[380px] sm:min-h-[480px] relative">
+                <div id="map" class="w-full h-full min-h-[380px] sm:min-h-[480px] z-10"></div>
+                <div id="map-loading" class="absolute inset-0 bg-brown-50 flex flex-col items-center justify-center z-20 text-brown-950 transition-opacity duration-500">
+                    <i class="fa-solid fa-star-and-crescent animate-spin text-5xl mb-4 text-gold-600"></i>
+                    <p class="text-xs uppercase tracking-[0.2em] font-bold">Assembling Interactive Map...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 bg-brown-950 border-t border-gold-600/30 relative text-center overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-gold-500/10 pointer-events-none"></div>
+
+        <div class="max-w-xl mx-auto px-4 relative z-10">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full border border-gold-500/40 mb-6 bg-brown-900 shadow-xl relative">
+                <i class="fa-solid fa-star text-gold-300 text-xl"></i>
+            </div>
+            
+            <h3 class="font-display text-3xl text-gold-300 font-bold mb-2 tracking-wider">Nasreen & Thowfeek</h3>
+            <p class="text-xs text-brown-200 uppercase tracking-[0.35em] font-bold mb-8">June 3, 2026 • Celebration Ceremony</p>
+            
+            <div class="h-[1px] w-36 bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto mb-8"></div>
+
+            <p class="text-[10px] text-brown-300 mt-12 tracking-[0.2em] uppercase font-bold">
+                In Shaa Allah • Built in celebration of their beautiful journey
+            </p>
+        </div>
+
+        <div class="absolute bottom-0 inset-x-0 h-1.5 bg-gradient-to-r from-brown-900 via-gold-400 to-brown-900"></div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
