@@ -1,5 +1,5 @@
 // 1. ROYAL COUNTDOWN TIMER LOGIC
-const targetDate = new Date("2026-06-03T10:30:00").getTime();
+const targetDate = new Date("2026-06-03T12:00:00").getTime();
 
 function updateCountdown() {
     const now = new Date().getTime();
